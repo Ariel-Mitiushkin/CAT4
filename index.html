@@ -320,58 +320,86 @@ const missionsOf=battery=>MISSIONS.filter(m=>m.battery===battery);
 
 /* ---- 1. Verbal Classification (odd one out) ---- */
 const VC=[
- {w:['apple','banana','grape','potato'],odd:'potato',why:'Apple, banana and grape are fruits — a potato is a vegetable.'},
- {w:['dog','cat','rabbit','eagle'],odd:'eagle',why:'Dog, cat and rabbit are mammals — an eagle is a bird.'},
- {w:['red','blue','green','square'],odd:'square',why:'Red, blue and green are colours — a square is a shape.'},
- {w:['triangle','circle','star','pencil'],odd:'pencil',why:'The others are shapes — a pencil is an object.'},
- {w:['car','bus','train','river'],odd:'river',why:'The others are vehicles — a river is not.'},
- {w:['happy','joyful','cheerful','angry'],odd:'angry',why:'The others mean glad — angry is the odd feeling.'},
- {w:['table','chair','sofa','apple'],odd:'apple',why:'The others are furniture — an apple is food.'},
- {w:['rose','tulip','daisy','oak'],odd:'oak',why:'The others are flowers — an oak is a tree.'},
- {w:['copper','gold','silver','plastic'],odd:'plastic',why:'The others are metals — plastic is not.'},
- {w:['January','March','July','Monday'],odd:'Monday',why:'The others are months — Monday is a day.'},
- {w:['trumpet','flute','violin','hammer'],odd:'hammer',why:'The others are instruments — a hammer is a tool.'},
- {w:['run','jump','swim','sleep'],odd:'sleep',why:'The others are active movements — sleeping is resting.'},
- {w:['doctor','nurse','teacher','hospital'],odd:'hospital',why:'The others are jobs (people) — a hospital is a place.'},
- {w:['cube','sphere','cylinder','square'],odd:'square',why:'The others are 3-D solids — a square is flat (2-D).'},
- {w:['whisper','murmur','mutter','shout'],odd:'shout',why:'The others mean speaking quietly — shouting is loud.'},
- {w:['October','December','April','autumn'],odd:'autumn',why:'The others are months — autumn is a season.'},
- {w:['peel','slice','chop','paint'],odd:'paint',why:'The others prepare food — painting does not.'},
- {w:['metre','centimetre','kilometre','litre'],odd:'litre',why:'The others measure length — a litre measures volume.'},
- {w:['shark','whale','dolphin','salmon'],odd:'salmon',why:'Whale and dolphin are mammals and shark/salmon are fish… here salmon is the small fish among large sea creatures.'},
- {w:['spoon','fork','knife','plate'],odd:'plate',why:'The others are cutlery you hold — a plate is dishware.'},
+ /* easy */
+ {w:['apple','banana','grape','potato'],odd:'potato',why:'Apple, banana and grape are fruits — a potato is a vegetable.',diff:'easy'},
+ {w:['dog','cat','rabbit','eagle'],odd:'eagle',why:'Dog, cat and rabbit are mammals — an eagle is a bird.',diff:'easy'},
+ {w:['red','blue','green','square'],odd:'square',why:'Red, blue and green are colours — a square is a shape.',diff:'easy'},
+ {w:['triangle','circle','star','pencil'],odd:'pencil',why:'Triangle, circle and star are shapes — a pencil is a writing tool.',diff:'easy'},
+ {w:['car','bus','train','river'],odd:'river',why:'Car, bus and train are vehicles — a river is not.',diff:'easy'},
+ {w:['table','chair','sofa','apple'],odd:'apple',why:'Table, chair and sofa are furniture — an apple is food.',diff:'easy'},
+ {w:['rose','tulip','daisy','oak'],odd:'oak',why:'Rose, tulip and daisy are flowers — an oak is a tree.',diff:'easy'},
+ {w:['January','March','July','Monday'],odd:'Monday',why:'January, March and July are months — Monday is a day of the week.',diff:'easy'},
+ {w:['Pacific','Atlantic','Indian','Sahara'],odd:'Sahara',why:'Pacific, Atlantic and Indian are oceans — the Sahara is a desert.',diff:'easy'},
+ {w:['swim','row','sail','cycle'],odd:'cycle',why:'Swimming, rowing and sailing are water activities — cycling is on land.',diff:'easy'},
+ /* medium */
+ {w:['happy','joyful','cheerful','angry'],odd:'angry',why:'Happy, joyful and cheerful all mean glad — angry is the opposite feeling.',diff:'medium'},
+ {w:['copper','gold','silver','plastic'],odd:'plastic',why:'Copper, gold and silver are metals — plastic is not.',diff:'medium'},
+ {w:['run','jump','swim','sleep'],odd:'sleep',why:'Running, jumping and swimming are active physical movements — sleeping is rest.',diff:'medium'},
+ {w:['doctor','nurse','teacher','hospital'],odd:'hospital',why:'Doctor, nurse and teacher are jobs (people) — a hospital is a place.',diff:'medium'},
+ {w:['cube','sphere','cylinder','square'],odd:'square',why:'Cube, sphere and cylinder are 3D solids — a square is a flat 2D shape.',diff:'medium'},
+ {w:['whisper','murmur','mutter','shout'],odd:'shout',why:'Whisper, murmur and mutter are quiet ways of speaking — shouting is loud.',diff:'medium'},
+ {w:['October','December','April','autumn'],odd:'autumn',why:'October, December and April are months — autumn is a season.',diff:'medium'},
+ {w:['peel','slice','chop','paint'],odd:'paint',why:'Peel, slice and chop are ways of preparing food — painting is not.',diff:'medium'},
+ {w:['spoon','fork','knife','plate'],odd:'plate',why:'Spoon, fork and knife are cutlery you hold — a plate is dishware.',diff:'medium'},
+ {w:['metre','centimetre','kilometre','litre'],odd:'litre',why:'Metre, centimetre and kilometre measure length or distance — a litre measures volume.',diff:'medium'},
+ {w:['trumpet','flute','violin','hammer'],odd:'hammer',why:'Trumpet, flute and violin are musical instruments — a hammer is a tool.',diff:'medium'},
+ {w:['simile','metaphor','rhyme','comma'],odd:'comma',why:'Simile, metaphor and rhyme are literary techniques — a comma is a punctuation mark.',diff:'medium'},
+ {w:['mercury','venus','earth','moon'],odd:'moon',why:'Mercury, Venus and Earth are planets — the Moon is Earth\'s natural satellite.',diff:'medium'},
+ /* hard */
+ {w:['vein','artery','capillary','tendon'],odd:'tendon',why:'Veins, arteries and capillaries are all blood vessels — a tendon connects muscle to bone.',diff:'hard'},
+ {w:['adjective','adverb','preposition','sentence'],odd:'sentence',why:'Adjective, adverb and preposition are word classes (parts of speech) — a sentence is a grammatical structure.',diff:'hard'},
+ {w:['peninsula','island','cape','continent'],odd:'continent',why:'A peninsula, island and cape are smaller landforms — a continent is one of Earth\'s major landmasses.',diff:'hard'},
+ {w:['fraction','decimal','percentage','equation'],odd:'equation',why:'Fraction, decimal and percentage all express parts of a whole — an equation is a mathematical statement.',diff:'hard'},
+ {w:['evaporation','condensation','precipitation','photosynthesis'],odd:'photosynthesis',why:'Evaporation, condensation and precipitation are stages of the water cycle — photosynthesis is a plant process.',diff:'hard'},
+ {w:['lion','jaguar','cheetah','hyena'],odd:'hyena',why:'Lions, jaguars and cheetahs are big cats (felids) — a hyena belongs to a different animal family.',diff:'hard'},
+ {w:['sedimentary','igneous','metamorphic','volcanic'],odd:'volcanic',why:'Sedimentary, igneous and metamorphic are the three rock types — volcanic describes how lava rock forms, not a separate rock type.',diff:'hard'},
 ];
 function genVerbalClassification(diff){
-  const set=pick(VC);
+  const pool=VC.filter(q=>diff==='easy'?q.diff==='easy':diff==='medium'?q.diff!=='hard':true);
+  const set=pick(pool.length?pool:VC);
   const opts=shuffle(set.w).map((t,i)=>({label:LETTERS[i],text:t,correct:t===set.odd}));
   return {prompt:'Which word does NOT belong?',sub:'Find the odd one out',options:opts,explanation:set.why};
 }
 
 /* ---- 2. Verbal Analogies ---- */
 const VA=[
- {a:'Hot',b:'Cold',c:'Up',ans:'Down',d:['Side','Over','High'],why:'Hot/Cold are opposites, so Up pairs with Down.'},
- {a:'Puppy',b:'Dog',c:'Kitten',ans:'Cat',d:['Mouse','Cow','Bird'],why:'A puppy grows into a dog; a kitten grows into a cat.'},
- {a:'Finger',b:'Hand',c:'Toe',ans:'Foot',d:['Leg','Arm','Knee'],why:'A finger is part of a hand; a toe is part of a foot.'},
- {a:'Author',b:'Book',c:'Painter',ans:'Painting',d:['Brush','Wall','Colour'],why:'An author makes a book; a painter makes a painting.'},
- {a:'Bird',b:'Sky',c:'Fish',ans:'Water',d:['Net','Scale','Boat'],why:'A bird lives in the sky; a fish lives in water.'},
- {a:'Day',b:'Night',c:'Summer',ans:'Winter',d:['Spring','Sun','Holiday'],why:'Day/Night are opposites, like Summer/Winter.'},
- {a:'Bee',b:'Hive',c:'Bird',ans:'Nest',d:['Tree','Egg','Sky'],why:'A bee’s home is a hive; a bird’s home is a nest.'},
- {a:'Knife',b:'Cut',c:'Pen',ans:'Write',d:['Read','Paper','Ink'],why:'You use a knife to cut; you use a pen to write.'},
- {a:'Big',b:'Huge',c:'Small',ans:'Tiny',d:['Large','Medium','Giant'],why:'Huge is very big; tiny is very small.'},
- {a:'Glove',b:'Hand',c:'Sock',ans:'Foot',d:['Shoe','Leg','Toe'],why:'A glove is worn on a hand; a sock is worn on a foot.'},
- {a:'Teacher',b:'School',c:'Doctor',ans:'Hospital',d:['Patient','Medicine','Nurse'],why:'A teacher works in a school; a doctor works in a hospital.'},
- {a:'Library',b:'Books',c:'Zoo',ans:'Animals',d:['Cages','Trees','Tickets'],why:'A library is full of books; a zoo is full of animals.'},
- {a:'Loud',b:'Quiet',c:'Fast',ans:'Slow',d:['Speed','Run','Race'],why:'Loud/Quiet are opposites, like Fast/Slow.'},
- {a:'Caterpillar',b:'Butterfly',c:'Tadpole',ans:'Frog',d:['Fish','Egg','Pond'],why:'A caterpillar becomes a butterfly; a tadpole becomes a frog.'},
- {a:'Petal',b:'Flower',c:'Branch',ans:'Tree',d:['Leaf','Root','Wood'],why:'A petal is part of a flower; a branch is part of a tree.'},
- {a:'Clock',b:'Time',c:'Thermometer',ans:'Temperature',d:['Heat','Weather','Mercury'],why:'A clock measures time; a thermometer measures temperature.'},
- {a:'Cub',b:'Lion',c:'Foal',ans:'Horse',d:['Cow','Sheep','Deer'],why:'A cub is a baby lion; a foal is a baby horse.'},
- {a:'Smile',b:'Happy',c:'Frown',ans:'Sad',d:['Angry','Face','Cry'],why:'A smile shows you are happy; a frown shows you are sad.'},
- {a:'Wheel',b:'Car',c:'Wing',ans:'Plane',d:['Bird','Sky','Engine'],why:'A car uses wheels; a plane uses wings.'},
- {a:'Pen',b:'Write',c:'Scissors',ans:'Cut',d:['Glue','Paper','Sharp'],why:'A pen is for writing; scissors are for cutting.'},
+ /* easy */
+ {a:'Hot',b:'Cold',c:'Up',ans:'Down',d:['Side','Over','High'],why:'Hot and Cold are opposites, so Up pairs with Down.',diff:'easy'},
+ {a:'Puppy',b:'Dog',c:'Kitten',ans:'Cat',d:['Mouse','Cow','Bird'],why:'A puppy grows into a dog; a kitten grows into a cat.',diff:'easy'},
+ {a:'Finger',b:'Hand',c:'Toe',ans:'Foot',d:['Leg','Arm','Knee'],why:'A finger is part of a hand; a toe is part of a foot.',diff:'easy'},
+ {a:'Bird',b:'Sky',c:'Fish',ans:'Water',d:['Net','Scale','Boat'],why:'A bird lives in the sky; a fish lives in water.',diff:'easy'},
+ {a:'Day',b:'Night',c:'Summer',ans:'Winter',d:['Spring','Sun','Holiday'],why:'Day and Night are opposites, like Summer and Winter.',diff:'easy'},
+ {a:'Bee',b:'Hive',c:'Bird',ans:'Nest',d:['Tree','Egg','Sky'],why:'A bee\'s home is a hive; a bird\'s home is a nest.',diff:'easy'},
+ {a:'Knife',b:'Cut',c:'Pen',ans:'Write',d:['Read','Paper','Ink'],why:'You use a knife to cut; you use a pen to write.',diff:'easy'},
+ {a:'Big',b:'Huge',c:'Small',ans:'Tiny',d:['Large','Medium','Giant'],why:'Huge is a stronger form of big; tiny is a stronger form of small.',diff:'easy'},
+ {a:'Glove',b:'Hand',c:'Sock',ans:'Foot',d:['Shoe','Leg','Toe'],why:'A glove is worn on a hand; a sock is worn on a foot.',diff:'easy'},
+ {a:'Smile',b:'Happy',c:'Frown',ans:'Sad',d:['Angry','Face','Cry'],why:'A smile shows you are happy; a frown shows you are sad.',diff:'easy'},
+ {a:'Pen',b:'Write',c:'Scissors',ans:'Cut',d:['Glue','Paper','Sharp'],why:'A pen is for writing; scissors are for cutting.',diff:'easy'},
+ /* medium */
+ {a:'Author',b:'Book',c:'Painter',ans:'Painting',d:['Brush','Wall','Colour'],why:'An author makes a book; a painter makes a painting.',diff:'medium'},
+ {a:'Teacher',b:'School',c:'Doctor',ans:'Hospital',d:['Patient','Medicine','Nurse'],why:'A teacher works in a school; a doctor works in a hospital.',diff:'medium'},
+ {a:'Library',b:'Books',c:'Zoo',ans:'Animals',d:['Cages','Trees','Tickets'],why:'A library is full of books; a zoo is full of animals.',diff:'medium'},
+ {a:'Loud',b:'Quiet',c:'Fast',ans:'Slow',d:['Speed','Run','Race'],why:'Loud and Quiet are opposites, like Fast and Slow.',diff:'medium'},
+ {a:'Caterpillar',b:'Butterfly',c:'Tadpole',ans:'Frog',d:['Fish','Egg','Pond'],why:'A caterpillar becomes a butterfly; a tadpole becomes a frog.',diff:'medium'},
+ {a:'Petal',b:'Flower',c:'Branch',ans:'Tree',d:['Leaf','Root','Wood'],why:'A petal is part of a flower; a branch is part of a tree.',diff:'medium'},
+ {a:'Clock',b:'Time',c:'Thermometer',ans:'Temperature',d:['Heat','Weather','Mercury'],why:'A clock measures time; a thermometer measures temperature.',diff:'medium'},
+ {a:'Cub',b:'Lion',c:'Foal',ans:'Horse',d:['Cow','Sheep','Deer'],why:'A cub is a baby lion; a foal is a baby horse.',diff:'medium'},
+ {a:'Wheel',b:'Car',c:'Wing',ans:'Plane',d:['Bird','Sky','Engine'],why:'A car uses wheels to move; a plane uses wings.',diff:'medium'},
+ /* hard — sourced from CAT4 Level C samples */
+ {a:'Nourish',b:'Food',c:'Educate',ans:'Knowledge',d:['Teacher','School','Student','Book'],why:'Nourishing someone provides food; educating someone provides knowledge.',diff:'hard'},
+ {a:'Carriage',b:'Horse',c:'Trailer',ans:'Truck',d:['Tractor','Bike','Load','Haul'],why:'A carriage is pulled by a horse; a trailer is pulled by a truck.',diff:'hard'},
+ {a:'Pilot',b:'Cockpit',c:'Captain',ans:'Bridge',d:['Ship','Wheel','Deck','Sea'],why:'A pilot operates from the cockpit; a ship\'s captain operates from the bridge.',diff:'hard'},
+ {a:'Herbivore',b:'Plants',c:'Carnivore',ans:'Meat',d:['Animals','Fish','Bones','Prey'],why:'A herbivore eats only plants; a carnivore eats only meat.',diff:'hard'},
+ {a:'Expand',b:'Contract',c:'Accelerate',ans:'Decelerate',d:['Speed','Move','Stop','Brake'],why:'Expand and contract are opposites; accelerate and decelerate are opposites.',diff:'hard'},
+ {a:'Surgeon',b:'Scalpel',c:'Carpenter',ans:'Chisel',d:['Wood','Hammer','Nail','Saw'],why:'A surgeon uses a scalpel as their precision cutting tool; a carpenter uses a chisel.',diff:'hard'},
+ {a:'Nocturnal',b:'Night',c:'Diurnal',ans:'Day',d:['Sun','Active','Morning','Sleep'],why:'Nocturnal animals are active at night; diurnal animals are active during the day.',diff:'hard'},
+ {a:'Lungs',b:'Breathe',c:'Heart',ans:'Pump',d:['Beat','Blood','Organ','Valve'],why:'Lungs breathe (exchange oxygen and carbon dioxide); the heart pumps blood around the body.',diff:'hard'},
+ {a:'Transparent',b:'Glass',c:'Opaque',ans:'Wood',d:['Window','Clear','Brick','Paint'],why:'Glass is transparent (light passes through it); wood is opaque (light cannot pass through it).',diff:'hard'},
+ {a:'Archipelago',b:'Islands',c:'Range',ans:'Mountains',d:['Valley','Hills','Peak','Plateau'],why:'An archipelago is a group of islands; a range is a group of mountains.',diff:'hard'},
 ];
 function genVerbalAnalogies(diff){
-  const s=pick(VA);
+  const pool=VA.filter(q=>diff==='easy'?q.diff==='easy':diff==='medium'?q.diff!=='hard':true);
+  const s=pick(pool.length?pool:VA);
   const opts=makeOptions(s.ans,s.d,4);
   return {prompt:`${s.a} is to ${s.b} as ${s.c} is to … ?`,sub:'Complete the pair',options:opts,explanation:s.why};
 }
@@ -379,28 +407,34 @@ function genVerbalAnalogies(diff){
 /* ---- 3. Number Analogies ---- */
 function genNumberAnalogies(diff){
   const hard=diff==='hard', med=diff==='medium';
-  const rules=[
-    {f:x=>x*2,desc:n=>`× 2`},
-    {f:x=>x*3,desc:()=>`× 3`},
-    {f:x=>x+ (med?7: (hard?9:5)),desc:n=>`+ ${med?7:(hard?9:5)}`},
-    {f:x=>x*x,desc:()=>`squared`},
-    {f:x=>x*2+1,desc:()=>`× 2 then + 1`},
-    {f:x=>x*10,desc:()=>`× 10`},
+  const step=hard?9:med?7:5;
+  const baseRules=[
+    {f:x=>x*2,desc:()=>'× 2'},
+    {f:x=>x*3,desc:()=>'× 3'},
+    {f:x=>x+step,desc:()=>`+ ${step}`},
+    {f:x=>x*x,desc:()=>'squared'},
+    {f:x=>x*2+1,desc:()=>'× 2 then + 1'},
+    {f:x=>x*10,desc:()=>'× 10'},
   ];
-  // limit squared to easy/medium small numbers
+  const hardOnlyRules=[
+    {f:x=>x*2+3,desc:()=>'× 2 then + 3'},
+    {f:x=>x*3-2,desc:()=>'× 3 then − 2'},
+    {f:x=>x*2-1,desc:()=>'× 2 then − 1'},
+  ];
+  const rules=hard?[...baseRules,...hardOnlyRules]:baseRules;
   let rule=pick(rules);
   let base1,base2,base3;
-  if(rule.desc()==='squared'){ base1=rng(2,4);base2=rng(5,7);base3=rng(8, hard?12:10);}
-  else { const lo=med?4:(hard?6:2), hi=med?9:(hard?14:7); base1=rng(lo,hi);base2=rng(lo,hi);base3=rng(lo,hi);}
+  if(rule.desc()==='squared'){base1=rng(2,4);base2=rng(5,7);base3=rng(8,hard?12:10);}
+  else{const lo=med?4:(hard?6:2),hi=med?9:(hard?14:7);base1=rng(lo,hi);base2=rng(lo,hi);base3=rng(lo,hi);}
   const ans=rule.f(base3);
-  const dist=[rule.f(base3)+rng(1,4), rule.f(base3)-rng(1,4), base3*rng(2,4)+1, rule.f(base3)+10, rule.f(base3)*2]
+  const dist=[rule.f(base3)+rng(1,4),rule.f(base3)-rng(1,4),base3*rng(2,4)+1,rule.f(base3)+10,rule.f(base3)*2]
               .filter(x=>x>0&&x!==ans);
   const opts=makeOptions(ans,dist,4);
   return {
     prompt:`${base1} → ${rule.f(base1)} ,  ${base2} → ${rule.f(base2)} ,  ${base3} → ?`,
     sub:'Find the rule, then the missing number',
     options:opts,
-    explanation:`Each number is changed the same way (${rule.desc()}). So ${base3} → ${ans}.`
+    explanation:`Each number follows the same rule (${rule.desc()}). So ${base3} → ${ans}.`
   };
 }
 
