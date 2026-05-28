@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>CAT4 Brawl Academy — Level C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#160a3a; --bg2:#2a1463; --bg3:#3a1d82;
+  --panel:#1d1140; --panel2:#27184f;
+  --ink:#ffffff; --ink-dim:#c3b9ff;
+  --cyan:#1fd6ff; --cyan-d:#0b9fd1;
+  --pink:#ff4fb0; --pink-d:#cf2d8c;
+  --gold:#ffd24a; --gold-d:#e6a316;
+  --green:#54f08a; --green-d:#22b75f;
+  --purple:#a06bff; --purple-d:#7a3fe0;
+  --red:#ff5d72; --red-d:#d6324b;
+  --shadow:#0a0524;
+  --display:'Baloo 2', system-ui, sans-serif;
+  --body:'Nunito', system-ui, sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 15% -10%, #4a23a8 0%, transparent 55%),
+    radial-gradient(1100px 800px at 110% 10%, #b02a86 0%, transparent 50%),
+    radial-gradient(900px 900px at 50% 120%, #1a8fb8 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1.4px, transparent 1.6px);
+  background-size:26px 26px;
+}
+#app{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:14px 16px 90px;min-height:100%;}
+h1,h2,h3,.disp{font-family:var(--display);letter-spacing:.5px;margin:0;}
+
+/* ---------- Top HUD ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:14px;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:3px solid var(--shadow);border-radius:20px;box-shadow:0 7px 0 var(--shadow);}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:18px;cursor:pointer;}
+.logo .badge{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-d));border:2.5px solid var(--shadow);box-shadow:0 3px 0 var(--shadow);}
+.logo small{display:block;font-family:var(--body);font-weight:800;font-size:10px;color:var(--cyan);letter-spacing:2px;}
+.hudstats{margin-left:auto;display:flex;gap:8px;}
+.pill{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14px;
+  background:var(--shadow);padding:6px 11px;border-radius:30px;border:2px solid rgba(255,255,255,.08);}
+.pill .ic{font-size:15px;}
+.pill.gold{color:var(--gold);} .pill.cyan{color:var(--cyan);}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:var(--display);font-weight:800;font-size:17px;color:#0b0620;text-transform:uppercase;letter-spacing:.6px;
+  border:3px solid var(--shadow);border-radius:16px;padding:13px 22px;cursor:pointer;position:relative;
+  background:linear-gradient(180deg,#fff 0%,#dfe6ff 100%);box-shadow:0 6px 0 var(--shadow);
+  transition:transform .06s,box-shadow .06s;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.btn::before{content:"";position:absolute;inset:3px 3px auto 3px;height:42%;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),transparent);pointer-events:none;}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--shadow);}
+.btn.cyan{background:linear-gradient(180deg,var(--cyan),var(--cyan-d));color:#04263a;}
+.btn.pink{background:linear-gradient(180deg,var(--pink),var(--pink-d));color:#3a0226;}
+.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#3a2700;}
+.btn.green{background:linear-gradient(180deg,var(--green),var(--green-d));color:#053a1c;}
+.btn.purple{background:linear-gradient(180deg,var(--purple),var(--purple-d));color:#fff;}
+.btn.big{font-size:22px;padding:18px 34px;border-radius:20px;}
+.btn.ghost{background:linear-gradient(180deg,#2c1c57,#23154a);color:#fff;}
+.btn:disabled{opacity:.45;cursor:default;}
+
+/* ---------- Cards ---------- */
+.card{background:linear-gradient(150deg,var(--panel2),#2c1960);border:3px solid var(--shadow);border-radius:22px;
+  box-shadow:0 10px 0 var(--shadow);padding:18px;position:relative;overflow:hidden;}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.14),transparent 55%);}
+.grid{display:grid;gap:14px;}
+.grid.two{grid-template-columns:1fr 1fr;}
+@media(max-width:620px){.grid.two{grid-template-columns:1fr;} .btn.big{font-size:18px;padding:15px 22px;}}
+
+/* mode/mission cards */
+.modecard{cursor:pointer;border:3px solid var(--shadow);border-radius:22px;padding:18px;position:relative;overflow:hidden;
+  box-shadow:0 9px 0 var(--shadow);transition:transform .1s;}
+.modecard:active{transform:translateY(4px);}
+.modecard .em{font-size:46px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.4));}
+.modecard h3{font-size:23px;margin:6px 0 2px;}
+.modecard p{margin:0;font-weight:700;font-size:13px;opacity:.85;}
+.m-verbal{background:linear-gradient(160deg,#1fd6ff,#0b6fd1);}
+.m-quant{background:linear-gradient(160deg,#ffd24a,#e6731a);}
+.m-nonverbal{background:linear-gradient(160deg,#ff7fd0,#c11f7e);}
+.m-spatial{background:linear-gradient(160deg,#69f0a0,#13a04f);}
+.modecard.dark{color:#06122a;}
+.ring{position:absolute;top:14px;right:14px;font-weight:900;font-size:12px;background:rgba(0,0,0,.35);
+  color:#fff;padding:5px 10px;border-radius:20px;border:2px solid rgba(255,255,255,.2);}
+
+.missionrow{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#291953,#1f123f);
+  border:3px solid var(--shadow);border-radius:18px;padding:13px 14px;box-shadow:0 6px 0 var(--shadow);}
+.missionrow .icn{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:0 0 auto;
+  border:2.5px solid var(--shadow);box-shadow:0 3px 0 var(--shadow);}
+.missionrow h4{margin:0;font-family:var(--display);font-size:17px;}
+.missionrow .meta{font-size:12px;font-weight:800;opacity:.8;margin-top:2px;}
+.diff{font-size:10px;font-weight:900;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;border:2px solid var(--shadow);}
+.diff.easy{background:var(--green);color:#053a1c;} .diff.medium{background:var(--gold);color:#3a2700;} .diff.hard{background:var(--red);color:#3a0210;}
+.stars{font-size:15px;letter-spacing:1px;}
+.stars .off{opacity:.25;}
+
+/* progress bar */
+.bar{height:14px;border-radius:20px;background:var(--shadow);overflow:hidden;border:2px solid rgba(0,0,0,.4);}
+.bar > i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--green));
+  box-shadow:0 0 12px rgba(84,240,138,.6);transition:width .7s cubic-bezier(.2,.8,.2,1);}
+
+/* HUD in-game */
+.gamehud{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.timerbox{font-family:var(--display);font-weight:800;font-size:20px;background:var(--shadow);padding:7px 14px;border-radius:16px;
+  border:3px solid rgba(255,255,255,.1);min-width:78px;text-align:center;}
+.timerbox.warn{color:var(--red);animation:shake .4s infinite;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.hearts{font-size:19px;letter-spacing:1px;}
+.combo{font-family:var(--display);font-weight:800;font-size:14px;color:var(--gold);background:rgba(0,0,0,.3);
+  padding:6px 12px;border-radius:16px;border:2px solid rgba(255,210,74,.4);}
+.qcount{font-weight:900;font-size:14px;background:rgba(0,0,0,.3);padding:7px 12px;border-radius:16px;}
+
+/* options */
+.opts{display:grid;gap:12px;margin-top:16px;}
+.opts.two{grid-template-columns:1fr 1fr;}
+.opt{font-family:var(--display);font-weight:800;font-size:19px;text-align:left;cursor:pointer;
+  border:3px solid var(--shadow);border-radius:16px;padding:15px 18px;color:#fff;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(180deg,#34206b,#26154f);box-shadow:0 6px 0 var(--shadow);transition:transform .07s;position:relative;}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--shadow);}
+.opt .lab{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-size:16px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#3a2700;border:2px solid var(--shadow);}
+.opt.correct{background:linear-gradient(180deg,var(--green),var(--green-d));color:#053018;animation:pop .35s;}
+.opt.wrong{background:linear-gradient(180deg,var(--red),var(--red-d));color:#fff;animation:nope .4s;}
+.opt.dim{opacity:.4;}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes nope{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+.opt svg{display:block;}
+
+.qpanel{text-align:center;}
+.qprompt{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.3;margin:6px 4px 4px;}
+.qsub{font-weight:800;opacity:.75;font-size:14px;margin-bottom:6px;}
+.figrow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0;}
+.figbox{background:#fff;border:3px solid var(--shadow);border-radius:14px;padding:6px;box-shadow:0 4px 0 var(--shadow);}
+.figbox.q{display:grid;place-items:center;font-family:var(--display);font-size:42px;color:var(--purple-d);background:#efeaff;}
+
+.feedback{margin-top:14px;padding:13px 15px;border-radius:16px;font-weight:800;font-size:15px;border:3px solid var(--shadow);}
+.feedback.good{background:rgba(84,240,138,.18);} .feedback.bad{background:rgba(255,93,114,.18);}
+.feedback b{font-family:var(--display);}
+
+.center{text-align:center;}
+.fadein{animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{text-align:center;padding:26px 18px 30px;}
+.hero .crest{font-size:78px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.hero h1{font-size:42px;line-height:1;margin:8px 0 2px;text-shadow:0 5px 0 var(--shadow);}
+.hero h1 .lvl{color:var(--gold);}
+.hero .tag{font-weight:800;color:var(--cyan);letter-spacing:3px;font-size:13px;text-transform:uppercase;}
+.hero p{max-width:520px;margin:14px auto;font-weight:700;font-size:15px;opacity:.9;}
+
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0;}
+.chip{font-weight:900;font-size:12px;padding:8px 13px;border-radius:30px;border:2.5px solid var(--shadow);box-shadow:0 4px 0 var(--shadow);}
+
+/* profile */
+.avatarpick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;}
+.av{font-size:30px;width:54px;height:54px;display:grid;place-items:center;border-radius:14px;cursor:pointer;
+  background:#26154f;border:3px solid var(--shadow);box-shadow:0 4px 0 var(--shadow);}
+.av.sel{background:linear-gradient(180deg,var(--gold),var(--gold-d));}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+@media(max-width:520px){.statgrid{grid-template-columns:1fr;}}
+.battstat{background:linear-gradient(180deg,#291953,#1f123f);border:3px solid var(--shadow);border-radius:16px;padding:13px;box-shadow:0 5px 0 var(--shadow);}
+.battstat .top{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;}
+.battstat .em{font-size:24px;}
+.badges{display:flex;gap:9px;flex-wrap:wrap;}
+.bdg{display:flex;align-items:center;gap:7px;font-weight:900;font-size:12px;background:#26154f;border:2.5px solid var(--shadow);
+  border-radius:30px;padding:7px 12px;box-shadow:0 4px 0 var(--shadow);}
+.bdg.locked{opacity:.4;}
+.section-title{display:flex;align-items:center;gap:10px;margin:22px 4px 12px;}
+.section-title h2{font-size:24px;}
+.section-title .line{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),transparent);}
+.back{cursor:pointer;font-weight:900;color:var(--cyan);display:inline-flex;gap:6px;align-items:center;margin-bottom:10px;font-size:15px;}
+
+.confetti{position:fixed;width:11px;height:16px;z-index:50;pointer-events:none;border-radius:2px;}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--shadow);color:#fff;font-weight:900;
+  padding:12px 20px;border-radius:30px;border:3px solid var(--gold);box-shadow:0 6px 0 rgba(0,0,0,.5);z-index:60;font-size:14px;
+  animation:toastin .3s ease;}
+@keyframes toastin{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.muted{opacity:.7;font-weight:700;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   CAT4 BRAWL ACADEMY — Level C (Year 6 / Grade 6)
+   Synthetic, CAT4-STYLE practice. Not affiliated with GL / CAT4.
+   ============================================================ */
+
+/* ---------- small utils ---------- */
+const $=(s,el=document)=>el.querySelector(s);
+const rng=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rng(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rng(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const uniqPush=(arr,v)=>{if(!arr.includes(v))arr.push(v);};
+const LETTERS=['A','B','C','D','E'];
+function makeOptions(correct, distractors, n=4){
+  // returns shuffled list of {text, correct} with n entries incl. the correct one
+  let set=[correct];
+  let pool=shuffle(distractors);
+  for(const d of pool){ if(set.length>=n)break; if(!set.includes(d)) set.push(d); }
+  set=shuffle(set);
+  return set.map((t,i)=>({label:LETTERS[i],text:String(t),correct:t===correct}));
+}
+
+/* ============================================================
+   STATE + PERSISTENCE (window.storage, falls back to memory)
+   ============================================================ */
+const BATTERIES=['verbal','quantitative','nonverbal','spatial'];
+const STORE_KEY='cat4_brawl_state_v1';
+
+function freshState(){
+  const b={};
+  BATTERIES.forEach(id=>b[id]={xp:0,trophies:0,best:{}}); // best: missionId -> accuracy
+  return {name:'Ron', avatar:'🦊', totalXp:0, trophies:0, batteries:b, missions:{}, badges:[], plays:0};
+}
+let S=freshState();
+
+async function loadState(){
+  try{
+    if(window.storage&&window.storage.get){
+      const r=await window.storage.get(STORE_KEY,false);
+      if(r&&r.value){ S=Object.assign(freshState(), JSON.parse(r.value)); }
+    }
+  }catch(e){/* first run / unavailable */}
+}
+async function saveState(){
+  try{
+    if(window.storage&&window.storage.set){
+      await window.storage.set(STORE_KEY, JSON.stringify(S), false);
+    }
+  }catch(e){}
+}
+
+/* derived */
+function rankInfo(){
+  const xp=S.totalXp;
+  const rank=Math.floor(xp/120)+1;
+  const tiers=['Rookie','Bronze','Silver','Gold','Crystal','Mythic','Legendary','Champion'];
+  const tier=tiers[Math.min(tiers.length-1, Math.floor((rank-1)/3))];
+  const into=xp%120, toNext=120-into;
+  return {rank,tier,into,toNext,pct:Math.round(into/120*100)};
+}
+function batteryLevel(id){
+  const xp=S.batteries[id].xp;
+  const lvl=Math.min(10,Math.floor(xp/180)+1);
+  const into=xp%180;
+  return {lvl,pct:lvl>=10?100:Math.round(into/180*100)};
+}
+function batteryMastery(id){
+  const best=S.batteries[id].best;
+  const vals=Object.values(best);
+  if(!vals.length)return 0;
+  return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*100);
+}
+function totalTrophies(){return BATTERIES.reduce((a,id)=>a+S.batteries[id].trophies,0);}
+
+/* ============================================================
+   CONTENT MODEL — batteries, modules, missions
+   ============================================================ */
+const BATTERY_META={
+  verbal:{name:'Verbal Battles',em:'📚',cls:'m-verbal',color:'cyan',desc:'Words & meanings',dark:false},
+  quantitative:{name:'Number Arena',em:'🔢',cls:'m-quant dark',color:'gold',desc:'Numbers & logic',dark:true},
+  nonverbal:{name:'Pattern Clash',em:'🧩',cls:'m-nonverbal',color:'pink',desc:'Shapes & patterns',dark:false},
+  spatial:{name:'Shape Storm',em:'🧊',cls:'m-spatial dark',color:'green',desc:'Folding & rotating',dark:true},
+};
+const MODULES={
+  verbal_classification:{battery:'verbal',name:'Word Warriors',em:'🦸',sub:'Verbal Classification'},
+  verbal_analogies:{battery:'verbal',name:'Word Links',em:'🔗',sub:'Verbal Analogies'},
+  number_analogies:{battery:'quantitative',name:'Number Twins',em:'⚖️',sub:'Number Analogies'},
+  number_series:{battery:'quantitative',name:'Number Chains',em:'➡️',sub:'Number Series'},
+  figure_classification:{battery:'nonverbal',name:'Shape Squad',em:'🔺',sub:'Figure Classification'},
+  figure_matrices:{battery:'nonverbal',name:'Grid Masters',em:'🟦',sub:'Figure Matrices'},
+  figure_analysis:{battery:'spatial',name:'Paper Punch',em:'📄',sub:'Figure Analysis (folding)'},
+  figure_recognition:{battery:'spatial',name:'Spin Vision',em:'🔄',sub:'Figure Recognition (rotation)'},
+};
+function modulesOf(battery){return Object.keys(MODULES).filter(m=>MODULES[m].battery===battery);}
+
+// build 3 missions per module (Starter / Squad / Boss)
+const DIFFS=[
+  {key:'easy',tag:'Starter',q:8,time:300,xp:60,tr:8},
+  {key:'medium',tag:'Squad',q:10,time:420,xp:100,tr:14},
+  {key:'hard',tag:'Boss',q:10,time:360,xp:150,tr:22},
+];
+const MISSIONS=[];
+Object.keys(MODULES).forEach(mod=>{
+  DIFFS.forEach(d=>{
+    MISSIONS.push({
+      id:`${mod}_${d.key}`, battery:MODULES[mod].battery, module:mod,
+      name:`${MODULES[mod].name} — ${d.tag}`,
+      difficulty:d.key, questionCount:d.q, timeLimitSeconds:d.time, xpReward:d.xp, trophyReward:d.tr,
+    });
+  });
+});
+const missionById=id=>MISSIONS.find(m=>m.id===id);
+const missionsOf=battery=>MISSIONS.filter(m=>m.battery===battery);
+
+/* ============================================================
+   QUESTION GENERATORS  (synthetic, CAT4-style)
+   Each returns {prompt, sub, figures?, options:[{label,text|svg,correct}], explanation}
+   ============================================================ */
+
+/* ---- 1. Verbal Classification (odd one out) ---- */
+const VC=[
+ {w:['apple','banana','grape','potato'],odd:'potato',why:'Apple, banana and grape are fruits — a potato is a vegetable.'},
+ {w:['dog','cat','rabbit','eagle'],odd:'eagle',why:'Dog, cat and rabbit are mammals — an eagle is a bird.'},
+ {w:['red','blue','green','square'],odd:'square',why:'Red, blue and green are colours — a square is a shape.'},
+ {w:['triangle','circle','star','pencil'],odd:'pencil',why:'The others are shapes — a pencil is an object.'},
+ {w:['car','bus','train','river'],odd:'river',why:'The others are vehicles — a river is not.'},
+ {w:['happy','joyful','cheerful','angry'],odd:'angry',why:'The others mean glad — angry is the odd feeling.'},
+ {w:['table','chair','sofa','apple'],odd:'apple',why:'The others are furniture — an apple is food.'},
+ {w:['rose','tulip','daisy','oak'],odd:'oak',why:'The others are flowers — an oak is a tree.'},
+ {w:['copper','gold','silver','plastic'],odd:'plastic',why:'The others are metals — plastic is not.'},
+ {w:['January','March','July','Monday'],odd:'Monday',why:'The others are months — Monday is a day.'},
+ {w:['trumpet','flute','violin','hammer'],odd:'hammer',why:'The others are instruments — a hammer is a tool.'},
+ {w:['run','jump','swim','sleep'],odd:'sleep',why:'The others are active movements — sleeping is resting.'},
+ {w:['doctor','nurse','teacher','hospital'],odd:'hospital',why:'The others are jobs (people) — a hospital is a place.'},
+ {w:['cube','sphere','cylinder','square'],odd:'square',why:'The others are 3-D solids — a square is flat (2-D).'},
+ {w:['whisper','murmur','mutter','shout'],odd:'shout',why:'The others mean speaking quietly — shouting is loud.'},
+ {w:['October','December','April','autumn'],odd:'autumn',why:'The others are months — autumn is a season.'},
+ {w:['peel','slice','chop','paint'],odd:'paint',why:'The others prepare food — painting does not.'},
+ {w:['metre','centimetre','kilometre','litre'],odd:'litre',why:'The others measure length — a litre measures volume.'},
+ {w:['shark','whale','dolphin','salmon'],odd:'salmon',why:'Whale and dolphin are mammals and shark/salmon are fish… here salmon is the small fish among large sea creatures.'},
+ {w:['spoon','fork','knife','plate'],odd:'plate',why:'The others are cutlery you hold — a plate is dishware.'},
+];
+function genVerbalClassification(diff){
+  const set=pick(VC);
+  const opts=shuffle(set.w).map((t,i)=>({label:LETTERS[i],text:t,correct:t===set.odd}));
+  return {prompt:'Which word does NOT belong?',sub:'Find the odd one out',options:opts,explanation:set.why};
+}
+
+/* ---- 2. Verbal Analogies ---- */
+const VA=[
+ {a:'Hot',b:'Cold',c:'Up',ans:'Down',d:['Side','Over','High'],why:'Hot/Cold are opposites, so Up pairs with Down.'},
+ {a:'Puppy',b:'Dog',c:'Kitten',ans:'Cat',d:['Mouse','Cow','Bird'],why:'A puppy grows into a dog; a kitten grows into a cat.'},
+ {a:'Finger',b:'Hand',c:'Toe',ans:'Foot',d:['Leg','Arm','Knee'],why:'A finger is part of a hand; a toe is part of a foot.'},
+ {a:'Author',b:'Book',c:'Painter',ans:'Painting',d:['Brush','Wall','Colour'],why:'An author makes a book; a painter makes a painting.'},
+ {a:'Bird',b:'Sky',c:'Fish',ans:'Water',d:['Net','Scale','Boat'],why:'A bird lives in the sky; a fish lives in water.'},
+ {a:'Day',b:'Night',c:'Summer',ans:'Winter',d:['Spring','Sun','Holiday'],why:'Day/Night are opposites, like Summer/Winter.'},
+ {a:'Bee',b:'Hive',c:'Bird',ans:'Nest',d:['Tree','Egg','Sky'],why:'A bee’s home is a hive; a bird’s home is a nest.'},
+ {a:'Knife',b:'Cut',c:'Pen',ans:'Write',d:['Read','Paper','Ink'],why:'You use a knife to cut; you use a pen to write.'},
+ {a:'Big',b:'Huge',c:'Small',ans:'Tiny',d:['Large','Medium','Giant'],why:'Huge is very big; tiny is very small.'},
+ {a:'Glove',b:'Hand',c:'Sock',ans:'Foot',d:['Shoe','Leg','Toe'],why:'A glove is worn on a hand; a sock is worn on a foot.'},
+ {a:'Teacher',b:'School',c:'Doctor',ans:'Hospital',d:['Patient','Medicine','Nurse'],why:'A teacher works in a school; a doctor works in a hospital.'},
+ {a:'Library',b:'Books',c:'Zoo',ans:'Animals',d:['Cages','Trees','Tickets'],why:'A library is full of books; a zoo is full of animals.'},
+ {a:'Loud',b:'Quiet',c:'Fast',ans:'Slow',d:['Speed','Run','Race'],why:'Loud/Quiet are opposites, like Fast/Slow.'},
+ {a:'Caterpillar',b:'Butterfly',c:'Tadpole',ans:'Frog',d:['Fish','Egg','Pond'],why:'A caterpillar becomes a butterfly; a tadpole becomes a frog.'},
+ {a:'Petal',b:'Flower',c:'Branch',ans:'Tree',d:['Leaf','Root','Wood'],why:'A petal is part of a flower; a branch is part of a tree.'},
+ {a:'Clock',b:'Time',c:'Thermometer',ans:'Temperature',d:['Heat','Weather','Mercury'],why:'A clock measures time; a thermometer measures temperature.'},
+ {a:'Cub',b:'Lion',c:'Foal',ans:'Horse',d:['Cow','Sheep','Deer'],why:'A cub is a baby lion; a foal is a baby horse.'},
+ {a:'Smile',b:'Happy',c:'Frown',ans:'Sad',d:['Angry','Face','Cry'],why:'A smile shows you are happy; a frown shows you are sad.'},
+ {a:'Wheel',b:'Car',c:'Wing',ans:'Plane',d:['Bird','Sky','Engine'],why:'A car uses wheels; a plane uses wings.'},
+ {a:'Pen',b:'Write',c:'Scissors',ans:'Cut',d:['Glue','Paper','Sharp'],why:'A pen is for writing; scissors are for cutting.'},
+];
+function genVerbalAnalogies(diff){
+  const s=pick(VA);
+  const opts=makeOptions(s.ans,s.d,4);
+  return {prompt:`${s.a} is to ${s.b} as ${s.c} is to … ?`,sub:'Complete the pair',options:opts,explanation:s.why};
+}
+
+/* ---- 3. Number Analogies ---- */
+function genNumberAnalogies(diff){
+  const hard=diff==='hard', med=diff==='medium';
+  const rules=[
+    {f:x=>x*2,desc:n=>`× 2`},
+    {f:x=>x*3,desc:()=>`× 3`},
+    {f:x=>x+ (med?7: (hard?9:5)),desc:n=>`+ ${med?7:(hard?9:5)}`},
+    {f:x=>x*x,desc:()=>`squared`},
+    {f:x=>x*2+1,desc:()=>`× 2 then + 1`},
+    {f:x=>x*10,desc:()=>`× 10`},
+  ];
+  // limit squared to easy/medium small numbers
+  let rule=pick(rules);
+  let base1,base2,base3;
+  if(rule.desc()==='squared'){ base1=rng(2,4);base2=rng(5,7);base3=rng(8, hard?12:10);}
+  else { const lo=med?4:(hard?6:2), hi=med?9:(hard?14:7); base1=rng(lo,hi);base2=rng(lo,hi);base3=rng(lo,hi);}
+  const ans=rule.f(base3);
+  const dist=[rule.f(base3)+rng(1,4), rule.f(base3)-rng(1,4), base3*rng(2,4)+1, rule.f(base3)+10, rule.f(base3)*2]
+              .filter(x=>x>0&&x!==ans);
+  const opts=makeOptions(ans,dist,4);
+  return {
+    prompt:`${base1} → ${rule.f(base1)} ,  ${base2} → ${rule.f(base2)} ,  ${base3} → ?`,
+    sub:'Find the rule, then the missing number',
+    options:opts,
+    explanation:`Each number is changed the same way (${rule.desc()}). So ${base3} → ${ans}.`
+  };
+}
+
+/* ---- 4. Number Series ---- */
+function genNumberSeries(diff){
+  const hard=diff==='hard';
+  const kinds=['add','mult','grow','alt','fib'];
+  let kind=pick(diff==='easy'?['add','add','mult','grow']:kinds);
+  let seq=[],ans,why;
+  if(kind==='add'){
+    const start=rng(1,9), step=rng(2, hard?9:6);
+    for(let i=0;i<5;i++)seq.push(start+step*i);
+    ans=start+step*5; why=`Add ${step} each time.`;
+  } else if(kind==='mult'){
+    const start=rng(1,4), r=rng(2,3);
+    for(let i=0;i<5;i++)seq.push(start*Math.pow(r,i));
+    ans=start*Math.pow(r,5); why=`Multiply by ${r} each time.`;
+  } else if(kind==='grow'){ // differences grow by 1
+    const start=rng(1,6); let cur=start, step=rng(1,3);
+    seq.push(cur); for(let i=0;i<4;i++){cur+=step;seq.push(cur);step++;}
+    ans=cur+step; why=`The gap grows by 1 each time (+${ (seq[1]-seq[0]) }, +${(seq[2]-seq[1])}, +${(seq[3]-seq[2])}…).`;
+  } else if(kind==='alt'){ // two interleaved sequences +a / +b
+    const s1=rng(1,6), s2=rng(2,9), a=rng(2,5), b=rng(2,5);
+    seq=[s1,s2,s1+a,s2+b,s1+2*a]; ans=s2+2*b;
+    why=`Two sequences take turns: one adds ${a}, the other adds ${b}.`;
+  } else { // fib-like
+    let x=rng(1,4),y=rng(2,6); seq=[x,y];
+    for(let i=0;i<3;i++){const z=x+y;seq.push(z);x=y;y=z;}
+    ans=x+y; why=`Add the two numbers before it (like Fibonacci).`;
+  }
+  const dist=[ans+rng(1,5),ans-rng(1,5),ans+ (seq[seq.length-1]-seq[seq.length-2]||3), ans+10].filter(x=>x>0&&x!==ans);
+  const opts=makeOptions(ans,dist,4);
+  return {prompt:`${seq.join(' ,  ')} ,  ?`,sub:'What comes next?',options:opts,explanation:why};
+}
+
+/* ============================================================
+   SVG FIGURE HELPERS (non-verbal & spatial)
+   ============================================================ */
+const SVGNS='http://www.w3.org/2000/svg';
+function svgFig(inner,size=72){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">${inner}</svg>`;
+}
+const PAL={out:'#5b2bd1',fill:'#7a3fe0',accent:'#ff4fb0',dotc:'#ff4fb0'};
+function shapePath(type,cx,cy,r,attrs){
+  const a=attrs||{};
+  const fill=a.filled?(a.color||PAL.fill):'#fff';
+  const stroke=a.color||PAL.out;
+  const common=`fill="${fill}" stroke="${stroke}" stroke-width="4"`;
+  if(type==='circle') return `<circle cx="${cx}" cy="${cy}" r="${r}" ${common}/>`;
+  if(type==='square') return `<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="6" ${common}/>`;
+  let n = type==='triangle'?3:type==='pentagon'?5:type==='hexagon'?6:type==='star'?5:3;
+  if(type==='star'){
+    let p='';for(let i=0;i<10;i++){const ang=-Math.PI/2+i*Math.PI/5;const rr=i%2?r*0.45:r;p+=`${cx+rr*Math.cos(ang)},${cy+rr*Math.sin(ang)} `;}
+    return `<polygon points="${p}" ${common}/>`;
+  }
+  let p='';for(let i=0;i<n;i++){const ang=-Math.PI/2+i*2*Math.PI/n;p+=`${cx+r*Math.cos(ang)},${cy+r*Math.sin(ang)} `;}
+  return `<polygon points="${p}" ${common}/>`;
+}
+function figure(attr,size=72){
+  // attr: {shape, filled, dot, color}
+  let inner=shapePath(attr.shape,50,52,30,{filled:attr.filled,color:attr.color});
+  if(attr.dot) inner+=`<circle cx="50" cy="52" r="7" fill="${PAL.dotc}" stroke="#3a0226" stroke-width="2"/>`;
+  return svgFig(inner,size);
+}
+
+/* ---- 5. Figure Classification ---- */
+function genFigureClassification(diff){
+  const SHAPES=['triangle','square','circle','pentagon','hexagon','star'];
+  const ruleType=pick(['filled','dot','shape']);
+  let ruleDesc, satisfies, makeSat, makeUnsat;
+  if(ruleType==='filled'){
+    ruleDesc='Every shape is solid (filled in).';
+    makeSat=()=>({shape:pick(SHAPES),filled:true,dot:false});
+    makeUnsat=()=>({shape:pick(SHAPES),filled:false,dot:false});
+  } else if(ruleType==='dot'){
+    ruleDesc='Every shape has a dot inside it.';
+    makeSat=()=>({shape:pick(SHAPES),filled:false,dot:true});
+    makeUnsat=()=>({shape:pick(SHAPES),filled:false,dot:false});
+  } else {
+    const target=pick(SHAPES);
+    ruleDesc=`Every shape is a ${target}.`;
+    makeSat=()=>({shape:target,filled:pick([true,false]),dot:false});
+    makeUnsat=()=>{let s;do{s=pick(SHAPES);}while(s===target);return {shape:s,filled:pick([true,false]),dot:false};};
+  }
+  const examples=[makeSat(),makeSat(),makeSat()];
+  const correct=makeSat();
+  const opts=[{a:correct,correct:true},{a:makeUnsat(),correct:false},{a:makeUnsat(),correct:false},{a:makeUnsat(),correct:false}];
+  const shuf=shuffle(opts).map((o,i)=>({label:LETTERS[i],svg:figure(o.a,76),correct:o.correct}));
+  const exHtml=`<div class="figrow">${examples.map(e=>`<div class="figbox">${figure(e,64)}</div>`).join('')}<div class="figbox q">?</div></div>`;
+  return {prompt:'These belong to one group.',sub:'Which option belongs with them?',figuresHtml:exHtml,options:shuf,explanation:ruleDesc};
+}
+
+/* ---- 6. Figure Matrices (2x2) ---- */
+function cornerTile(symbol,corner,size=72,filled){
+  // square tile with a small symbol marker in one corner; corner in {tl,tr,br,bl}
+  const pos={tl:[28,28],tr:[72,28],br:[72,72],bl:[28,72]}[corner];
+  const sFill=filled?PAL.fill:'#fff';
+  let inner=`<rect x="14" y="14" width="72" height="72" rx="10" fill="${sFill}" stroke="${PAL.out}" stroke-width="4"/>`;
+  if(symbol==='circle')inner+=`<circle cx="${pos[0]}" cy="${pos[1]}" r="9" fill="${PAL.accent}" stroke="#3a0226" stroke-width="2"/>`;
+  if(symbol==='tri')inner+=`<polygon points="${pos[0]},${pos[1]-9} ${pos[0]-9},${pos[1]+8} ${pos[0]+9},${pos[1]+8}" fill="${PAL.accent}" stroke="#3a0226" stroke-width="2"/>`;
+  return svgFig(inner,size);
+}
+const CORNERS=['tl','tr','br','bl'];
+function rotCorner(c,steps){return CORNERS[(CORNERS.indexOf(c)+steps+8)%4];}
+function genFigureMatrices(diff){
+  const symA=pick(['circle','tri']), symB=symA==='circle'?'tri':'circle';
+  const startA=pick(CORNERS), startB=pick(CORNERS);
+  const turn=pick([1,2,3]); // clockwise quarter turns
+  // top row: symA start -> symA rotated. bottom: symB start -> ? (symB rotated)
+  const ansCorner=rotCorner(startB,turn);
+  const grid=`
+    <div class="figrow">
+      <div class="figbox">${cornerTile(symA,startA)}</div>
+      <div class="figbox">${cornerTile(symA,rotCorner(startA,turn))}</div>
+    </div>
+    <div class="figrow">
+      <div class="figbox">${cornerTile(symB,startB)}</div>
+      <div class="figbox q">?</div>
+    </div>`;
+  const correct={sym:symB,corner:ansCorner};
+  const wrongs=[
+    {sym:symB,corner:startB},                 // no turn
+    {sym:symB,corner:rotCorner(startB,turn+1)},// over-turned
+    {sym:symA,corner:ansCorner},              // wrong symbol
+    {sym:symB,corner:rotCorner(startB,turn-1)},
+  ];
+  // ensure unique corners/syms among distractors vs correct
+  const seen=new Set([correct.sym+correct.corner]);
+  const dist=[];
+  for(const w of wrongs){const k=w.sym+w.corner;if(!seen.has(k)){seen.add(k);dist.push(w);}if(dist.length>=3)break;}
+  while(dist.length<3){const w={sym:symB,corner:pick(CORNERS)};const k=w.sym+w.corner;if(!seen.has(k)){seen.add(k);dist.push(w);}}
+  const all=shuffle([{o:correct,c:true},...dist.map(d=>({o:d,c:false}))]).slice(0,4);
+  const opts=all.map((x,i)=>({label:LETTERS[i],svg:cornerTile(x.o.sym,x.o.corner,72),correct:x.c}));
+  return {prompt:'Find the piece that completes the grid.',sub:'The same change happens in each row',figuresHtml:grid,options:opts,
+    explanation:`The marker turns the same amount in each row. The bottom shape (a ${symB==='tri'?'triangle':'dot'}) must turn to match.`};
+}
+
+/* ---- 7. Figure Analysis — paper folding / hole punch ---- */
+function holeGrid(holes,cols=4,rows=4,size=84,foldLine){
+  const cell=size/Math.max(cols,rows), W=cols*cell, H=rows*cell;
+  let g=`<svg width="${W+8}" height="${H+8}" viewBox="0 0 ${W+8} ${H+8}">`;
+  g+=`<rect x="4" y="4" width="${W}" height="${H}" rx="8" fill="#fff" stroke="${PAL.out}" stroke-width="4"/>`;
+  // faint grid
+  for(let c=1;c<cols;c++)g+=`<line x1="${4+c*cell}" y1="4" x2="${4+c*cell}" y2="${4+H}" stroke="#e6e0ff" stroke-width="1"/>`;
+  for(let r=1;r<rows;r++)g+=`<line x1="4" y1="${4+r*cell}" x2="${4+W}" y2="${4+r*cell}" stroke="#e6e0ff" stroke-width="1"/>`;
+  if(foldLine!=null)g+=`<line x1="${4+foldLine*cell}" y1="4" x2="${4+foldLine*cell}" y2="${4+H}" stroke="${PAL.accent}" stroke-width="3" stroke-dasharray="6 5"/>`;
+  holes.forEach(h=>{const cx=4+(h.c+0.5)*cell, cy=4+(h.r+0.5)*cell;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${cell*0.26}" fill="${PAL.fill}" stroke="#3a0226" stroke-width="2"/>`;});
+  g+=`</svg>`;return g;
+}
+function holesEqual(a,b){
+  if(a.length!==b.length)return false;
+  const key=h=>h.r+'-'+h.c; const sb=new Set(b.map(key));
+  return a.every(h=>sb.has(key(h)));
+}
+function genFigureAnalysis(diff){
+  const rows=4, cols=4, half=2; // fold right onto left -> mirror col c -> cols-1-c
+  const nHoles=diff==='easy'?1:(diff==='medium'?2:2);
+  let punched=[];
+  while(punched.length<nHoles){
+    const h={r:rng(0,rows-1),c:rng(0,half-1)};
+    if(!punched.some(p=>p.r===h.r&&p.c===h.c))punched.push(h);
+  }
+  // unfolded correct = punched + mirror
+  const correct=[];
+  punched.forEach(h=>{correct.push({r:h.r,c:h.c});correct.push({r:h.r,c:cols-1-h.c});});
+  // distractors
+  const dOnlyLeft=punched.map(h=>({r:h.r,c:h.c}));
+  const dWrongMirror=[];punched.forEach(h=>{dWrongMirror.push({r:h.r,c:h.c});dWrongMirror.push({r:(h.r+1)%rows,c:cols-1-h.c});});
+  const dExtra=correct.concat([{r:rng(0,rows-1),c:rng(0,cols-1)}]);
+  let cands=[dOnlyLeft,dWrongMirror,dExtra];
+  // make unique vs correct
+  cands=cands.filter(c=>!holesEqual(c,correct));
+  // dedupe candidates
+  const final=[]; const isDup=(x)=>final.some(f=>holesEqual(f,x));
+  for(const c of cands){if(!isDup(c)&&final.length<3)final.push(c);}
+  while(final.length<3){const c=[{r:rng(0,3),c:rng(0,3)},{r:rng(0,3),c:rng(0,3)}];if(!holesEqual(c,correct)&&!isDup(c))final.push(c);}
+  const folded=holeGrid(punched.map(h=>({r:h.r,c:h.c})),half,rows,56);
+  const figuresHtml=`<div class="figrow">
+      <div style="text-align:center"><div class="muted" style="font-size:11px;margin-bottom:4px">FOLDED + PUNCHED</div>
+      <div class="figbox">${folded}</div></div>
+      <div style="font-size:30px">➡️</div>
+      <div style="text-align:center"><div class="muted" style="font-size:11px;margin-bottom:4px">UNFOLD IT…</div>
+      <div class="figbox q">?</div></div>
+    </div>`;
+  const all=shuffle([{h:correct,c:true},...final.map(f=>({h:f,c:false}))]).slice(0,4);
+  const opts=all.map((x,i)=>({label:LETTERS[i],svg:holeGrid(x.h,cols,rows,76,2),correct:x.c}));
+  return {prompt:'The paper is folded in half, then holes are punched.',sub:'How does it look UNFOLDED?',figuresHtml,options:opts,
+    explanation:'Unfolding mirrors every hole across the fold line — so each punch makes a matching hole on the other side.'};
+}
+
+/* ---- 8. Figure Recognition — mental rotation (polyominoes) ---- */
+const POLY={
+  L:[[0,0],[1,0],[2,0],[2,1]],
+  J:[[0,1],[1,1],[2,1],[2,0]],
+  S:[[1,0],[1,1],[0,1],[0,2]],
+  Z:[[0,0],[0,1],[1,1],[1,2]],
+  T:[[0,0],[0,1],[0,2],[1,1]],
+};
+function normalize(cells){
+  const minR=Math.min(...cells.map(c=>c[0])), minC=Math.min(...cells.map(c=>c[1]));
+  return cells.map(c=>[c[0]-minR,c[1]-minC]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+}
+function rotate(cells){return normalize(cells.map(([r,c])=>[c,-r]));}
+function mirror(cells){return normalize(cells.map(([r,c])=>[r,-c]));}
+function sameShape(a,b){a=normalize(a);b=normalize(b);if(a.length!==b.length)return false;return a.every((c,i)=>c[0]===b[i][0]&&c[1]===b[i][1]);}
+function rotations(cells){let s=normalize(cells),out=[s];for(let i=0;i<3;i++){s=rotate(s);if(!out.some(o=>sameShape(o,s)))out.push(s);}return out;}
+function polySvg(cells,size=78){
+  const n=normalize(cells);
+  const maxR=Math.max(...n.map(c=>c[0]))+1, maxC=Math.max(...n.map(c=>c[1]))+1;
+  const dim=Math.max(maxR,maxC), unit=64/dim, ox=(80-maxC*unit)/2, oy=(80-maxR*unit)/2;
+  let inner='';
+  n.forEach(([r,c])=>{inner+=`<rect x="${ox+c*unit}" y="${oy+r*unit}" width="${unit-3}" height="${unit-3}" rx="4" fill="${PAL.fill}" stroke="#2a0a55" stroke-width="3"/>`;});
+  return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${inner}</svg>`;
+}
+function genFigureRecognition(diff){
+  const chiral=diff==='easy'?['L','J','S','Z']:['L','J','S','Z','T'];
+  const key=pick(chiral);
+  const base=POLY[key];
+  const rots=rotations(base);
+  const correct=rots[rng(1,rots.length-1)] || rots[0]; // a rotated version (not identical)
+  // distractors: mirror (a different chiral shape's look), and shapes that are NOT rotations of base
+  const mir=mirror(base);
+  const distractors=[];
+  if(!rots.some(r=>sameShape(r,mir))) distractors.push(mir);            // mirrored = not a rotation
+  // pull other named shapes that aren't rotations of base
+  for(const k of ['L','J','S','Z','T']){
+    if(k===key)continue;
+    const other=normalize(POLY[k]);
+    if(!rotations(base).some(r=>sameShape(r,other)) && !distractors.some(d=>sameShape(d,other)))
+      distractors.push(rotate(other));
+    if(distractors.length>=4)break;
+  }
+  const chosen=shuffle(distractors).slice(0,3);
+  const all=shuffle([{c:correct,ok:true},...chosen.map(c=>({c,ok:false}))]).slice(0,4);
+  const opts=all.map((x,i)=>({label:LETTERS[i],svg:polySvg(x.c,76),correct:x.ok}));
+  const figuresHtml=`<div class="figrow"><div style="text-align:center"><div class="muted" style="font-size:11px;margin-bottom:4px">TARGET SHAPE</div><div class="figbox">${polySvg(base,80)}</div></div></div>`;
+  return {prompt:'Which option is the SAME shape, just turned around?',sub:'A mirror image does NOT count!',figuresHtml,options:opts,
+    explanation:'The matching piece can be rotated to sit exactly on the target. Flipped (mirror) pieces are different.'};
+}
+
+const GENERATORS={
+  verbal_classification:genVerbalClassification,
+  verbal_analogies:genVerbalAnalogies,
+  number_analogies:genNumberAnalogies,
+  number_series:genNumberSeries,
+  figure_classification:genFigureClassification,
+  figure_matrices:genFigureMatrices,
+  figure_analysis:genFigureAnalysis,
+  figure_recognition:genFigureRecognition,
+};
+function buildQuestions(mission){
+  const gen=GENERATORS[mission.module];
+  const out=[];const seen=new Set();let guard=0;
+  while(out.length<mission.questionCount && guard<mission.questionCount*12){
+    guard++;
+    const q=gen(mission.difficulty);
+    const sig=q.prompt+(q.figuresHtml?'fig'+out.length:'');
+    if(seen.has(sig))continue; seen.add(sig);
+    out.push(q);
+  }
+  while(out.length<mission.questionCount)out.push(gen(mission.difficulty));
+  return out;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+const BADGE_DEFS=[
+  {id:'first',em:'🎯',name:'First Brawl',test:s=>s.plays>=1},
+  {id:'star3',em:'⭐',name:'Triple Star',test:s=>Object.values(s.missions).some(m=>m.stars>=3)},
+  {id:'allbatt',em:'🌈',name:'All-Rounder',test:s=>BATTERIES.every(b=>Object.keys(s.batteries[b].best).length>0)},
+  {id:'xp500',em:'🔥',name:'500 XP Club',test:s=>s.totalXp>=500},
+  {id:'xp1000',em:'👑',name:'1000 XP Legend',test:s=>s.totalXp>=1000},
+  {id:'streak',em:'⚡',name:'Combo King',test:s=>s._bestStreak>=6},
+  {id:'master',em:'🧠',name:'Battery Master',test:s=>BATTERIES.some(b=>batteryMastery(b)>=85)},
+];
+function checkBadges(){
+  const newly=[];
+  BADGE_DEFS.forEach(b=>{if(b.test(S)&&!S.badges.includes(b.id)){S.badges.push(b.id);newly.push(b);}});
+  return newly;
+}
+
+/* ============================================================
+   ROUTER / RENDER
+   ============================================================ */
+const app=$('#app');
+let route={name:'home'};
+function go(name,params){route={name,...params};render();window.scrollTo(0,0);}
+
+function topbar(){
+  const ri=rankInfo();
+  return `<div class="topbar">
+    <div class="logo" onclick="go('home')">
+      <div class="badge">🛡️</div>
+      <div>CAT4 BRAWL<small>LEVEL C ACADEMY</small></div>
+    </div>
+    <div class="hudstats">
+      <div class="pill gold"><span class="ic">🏆</span>${totalTrophies()}</div>
+      <div class="pill cyan"><span class="ic">⚡</span>${S.totalXp}</div>
+      <div class="pill" onclick="go('profile')" style="cursor:pointer">${S.avatar}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- HOME ---------- */
+function viewHome(){
+  const ri=rankInfo();
+  app.innerHTML=topbar()+`
+  <div class="card hero fadein">
+    <div class="crest">🛡️</div>
+    <div class="tag">Cognitive Abilities Test · Year 6</div>
+    <h1>CAT4 BRAWL <span class="lvl">ACADEMY</span></h1>
+    <p>Hey <b>${S.name}</b>! Train your brain for the top Dubai schools. Battle through Words, Numbers, Shapes &amp; Spatial puzzles — earn XP, trophies and stars!</p>
+    <div class="chips">
+      <span class="chip m-verbal">📚 Verbal</span>
+      <span class="chip m-quant dark">🔢 Numbers</span>
+      <span class="chip m-nonverbal">🧩 Patterns</span>
+      <span class="chip m-spatial dark">🧊 Spatial</span>
+    </div>
+    <button class="btn cyan big" onclick="go('modes')">▶ PLAY</button>
+    <div style="margin-top:14px">
+      <button class="btn ghost" onclick="go('profile')">🦊 My Brawler</button>
+      <button class="btn ghost" onclick="go('trophy')">🏆 Trophy Road</button>
+    </div>
+  </div>
+  <div class="card fadein" style="margin-top:16px">
+    <h3 style="font-size:20px;margin-bottom:8px">🎮 How it works</h3>
+    <p class="muted" style="font-weight:700;line-height:1.5">CAT4 Level C has <b>four batteries</b>, each testing a different reasoning skill. Pick a battle, beat the timer, answer the multiple-choice questions, and collect up to <b>3 stars</b> per mission. Your progress is saved automatically.</p>
+  </div>`;
+}
+
+/* ---------- MODES ---------- */
+function viewModes(){
+  let cards=BATTERIES.map(b=>{
+    const m=BATTERY_META[b], mast=batteryMastery(b), lv=batteryLevel(b);
+    const mods=modulesOf(b).map(x=>MODULES[x].sub).join(' · ');
+    return `<div class="modecard ${m.cls}" onclick="go('missions',{battery:'${b}'})">
+      <div class="ring">Lv ${lv.lvl} · ${mast}%</div>
+      <div class="em">${m.em}</div>
+      <h3>${m.name}</h3>
+      <p>${mods}</p>
+    </div>`;
+  }).join('');
+  app.innerHTML=topbar()+`
+    <span class="back" onclick="go('home')">‹ Home</span>
+    <div class="section-title"><h2>Choose your Battle</h2><div class="line"></div></div>
+    <div class="grid two fadein">${cards}</div>`;
+}
+
+/* ---------- MISSIONS ---------- */
+function viewMissions(){
+  const b=route.battery, m=BATTERY_META[b];
+  const rows=missionsOf(b).map(ms=>{
+    const mod=MODULES[ms.module];
+    const prog=S.missions[ms.id];
+    const stars=prog?prog.stars:0;
+    const starHtml=[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">⭐</span>`).join('');
+    return `<div class="missionrow fadein">
+      <div class="icn ${m.cls}">${mod.em}</div>
+      <div style="flex:1;min-width:0">
+        <h4>${ms.name}</h4>
+        <div class="meta">${mod.sub} · ${ms.questionCount} Q · ${Math.round(ms.timeLimitSeconds/60)} min</div>
+        <div class="stars" style="margin-top:3px">${starHtml}</div>
+      </div>
+      <div style="text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <span class="diff ${ms.difficulty}">${ms.difficulty}</span>
+        <button class="btn ${m.color}" onclick="startMission('${ms.id}')">PLAY</button>
+      </div>
+    </div>`;
+  }).join('');
+  app.innerHTML=topbar()+`
+    <span class="back" onclick="go('modes')">‹ Battles</span>
+    <div class="section-title"><h2>${m.em} ${m.name}</h2><div class="line"></div></div>
+    <div class="grid" style="gap:12px">${rows}</div>`;
+}
+
+/* ============================================================
+   GAMEPLAY
+   ============================================================ */
+let game=null, timerHandle=null;
+function startMission(id){
+  const mission=missionById(id);
+  game={mission,questions:buildQuestions(mission),idx:0,score:0,correct:0,streak:0,bestStreak:0,
+        lives:3,locked:false,remaining:mission.timeLimitSeconds,instant:true};
+  go('play');
+  startTimer();
+}
+function startTimer(){
+  clearInterval(timerHandle);
+  timerHandle=setInterval(()=>{
+    if(!game)return;
+    game.remaining--;
+    const tb=$('#timer');
+    if(tb){tb.textContent=fmtTime(game.remaining);tb.classList.toggle('warn',game.remaining<=15);}
+    if(game.remaining<=0){clearInterval(timerHandle);finishMission(true);}
+  },1000);
+}
+function fmtTime(s){const m=Math.floor(s/60),ss=s%60;return `${m}:${String(ss).padStart(2,'0')}`;}
+
+function viewPlay(){
+  const g=game,q=g.questions[g.idx],meta=BATTERY_META[g.mission.battery];
+  const hearts='❤️'.repeat(g.lives)+'🖤'.repeat(3-g.lives);
+  const figHtml=q.figuresHtml?q.figuresHtml:'';
+  const isFig=!!q.options[0].svg;
+  const optClass=isFig?'opts two':'opts';
+  const opts=q.options.map((o,i)=>{
+    const content=o.svg?o.svg:`<span class="lab">${o.label}</span><span>${o.text}</span>`;
+    return `<button class="opt" data-i="${i}" onclick="answer(${i})">${o.svg?`<span class="lab">${o.label}</span>${o.svg}`:content}</button>`;
+  }).join('');
+  app.innerHTML=topbar()+`
+    <div class="gamehud fadein">
+      <div id="timer" class="timerbox ${g.remaining<=15?'warn':''}">${fmtTime(g.remaining)}</div>
+      <span class="qcount">Q ${g.idx+1}/${g.questions.length}</span>
+      <span class="hearts">${hearts}</span>
+      <span class="combo" style="${g.streak>=2?'':'opacity:.4'}">🔥 ${g.streak} combo</span>
+      <button class="btn ghost" style="margin-left:auto;padding:8px 14px;font-size:13px" onclick="quitMission()">✕ Quit</button>
+    </div>
+    <div class="card fadein">
+      <div class="qsub">${meta.em} ${MODULES[g.mission.module].sub} · ${q.sub}</div>
+      <div class="qprompt">${q.prompt}</div>
+      ${figHtml}
+      <div class="${optClass}">${opts}</div>
+      <div id="fb"></div>
+    </div>`;
+}
+function answer(i){
+  const g=game;if(g.locked)return;g.locked=true;
+  const q=g.questions[g.idx];const chosen=q.options[i];
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach((b,bi)=>{
+    b.onclick=null;
+    if(q.options[bi].correct)b.classList.add('correct');
+    else if(bi===i)b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const fb=$('#fb');
+  if(chosen.correct){
+    g.correct++;g.streak++;g.bestStreak=Math.max(g.bestStreak,g.streak);
+    g.score+=10+(g.streak>=3?5:0);
+    fb.innerHTML=`<div class="feedback good"><b>✅ Correct!</b> ${g.streak>=3?'🔥 +5 combo bonus! ':''}<br><span class="muted">${q.explanation||''}</span></div>`;
+    if(g.streak>=3)burst();
+  } else {
+    g.streak=0;g.lives=Math.max(0,g.lives-1);
+    fb.innerHTML=`<div class="feedback bad"><b>❌ Not quite.</b><br><span class="muted">${q.explanation||''}</span></div>`;
+  }
+  const last=g.idx>=g.questions.length-1;
+  fb.innerHTML+=`<div class="center" style="margin-top:12px"><button class="btn ${last?'gold':'cyan'} big" onclick="nextQ()">${last?'🏁 See Results':'Next ›'}</button></div>`;
+}
+function nextQ(){
+  const g=game;
+  if(g.idx>=g.questions.length-1){finishMission(false);return;}
+  g.idx++;g.locked=false;viewPlay();
+}
+function quitMission(){if(confirm('Quit this mission? Progress for this run will be lost.')){clearInterval(timerHandle);game=null;go('modes');}}
+
+async function finishMission(timeUp){
+  clearInterval(timerHandle);
+  const g=game;const m=g.mission;
+  const total=g.questions.length;
+  const answered=timeUp?(g.idx+(g.locked?1:0)):total;
+  const accuracy=g.correct/total;
+  // stars
+  let stars=0;
+  if(accuracy>=0.5)stars=1; if(accuracy>=0.7)stars=2;
+  if(accuracy>=0.85 && !timeUp)stars=3;
+  // rewards
+  const starRatio=stars/3;
+  const xpGain=Math.round(m.xpReward*(0.4+0.6*accuracy)) + g.score;
+  const trGain=Math.max(1,Math.round(m.trophyReward*(0.3+0.7*accuracy)));
+  // persist
+  S.plays++;
+  S.totalXp+=xpGain;
+  S.batteries[m.battery].xp+=Math.round(xpGain*0.7);
+  S.batteries[m.battery].trophies+=trGain;
+  const prevBest=S.batteries[m.battery].best[m.id]||0;
+  S.batteries[m.battery].best[m.id]=Math.max(prevBest,accuracy);
+  const prevMission=S.missions[m.id]||{stars:0,bestAccuracy:0,plays:0};
+  S.missions[m.id]={stars:Math.max(prevMission.stars,stars),bestAccuracy:Math.max(prevMission.bestAccuracy,accuracy),plays:prevMission.plays+1};
+  S._bestStreak=Math.max(S._bestStreak||0,g.bestStreak);
+  const newBadges=checkBadges();
+  await saveState();
+  go('results',{result:{stars,accuracy,xpGain,trGain,correct:g.correct,total,timeUp,bestStreak:g.bestStreak,newBadges,missionId:m.id}});
+}
+
+/* ---------- RESULTS ---------- */
+function viewResults(){
+  const r=route.result, m=missionById(r.missionId), meta=BATTERY_META[m.battery], mod=MODULES[m.module];
+  const starHtml=[1,2,3].map(i=>`<span style="font-size:42px;${i<=r.stars?'':'opacity:.22'}">⭐</span>`).join(' ');
+  const pct=Math.round(r.accuracy*100);
+  const msg = r.stars===3?'PERFECT BRAWL! 🏆' : r.stars===2?'Great job! 💪' : r.stars===1?'Nice — keep training! 🎯':'Tough one — try again! 🔁';
+  const badgeHtml=r.newBadges.length?`<div class="card" style="margin-top:14px;text-align:center">
+      <h3 style="color:var(--gold)">🎉 New Badge${r.newBadges.length>1?'s':''}!</h3>
+      <div class="badges" style="justify-content:center;margin-top:10px">${r.newBadges.map(b=>`<span class="bdg">${b.em} ${b.name}</span>`).join('')}</div></div>`:'';
+  app.innerHTML=topbar()+`
+    <div class="card center fadein">
+      <div class="qsub">${meta.em} ${mod.sub}</div>
+      <h1 style="font-size:30px;margin:6px 0">${msg}</h1>
+      <div style="margin:10px 0">${starHtml}</div>
+      <div style="font-size:50px;font-family:var(--display);font-weight:800;color:var(--cyan)">${pct}%</div>
+      <div class="muted" style="font-weight:800">${r.correct} / ${r.total} correct ${r.timeUp?'· ⏰ time up':''}</div>
+      <div class="grid two" style="margin:16px 0">
+        <div class="card" style="box-shadow:0 5px 0 var(--shadow);padding:14px"><div class="muted">XP EARNED</div><div style="font-size:26px;font-family:var(--display);color:var(--green)">⚡ +${r.xpGain}</div></div>
+        <div class="card" style="box-shadow:0 5px 0 var(--shadow);padding:14px"><div class="muted">TROPHIES</div><div style="font-size:26px;font-family:var(--display);color:var(--gold)">🏆 +${r.trGain}</div></div>
+      </div>
+      ${r.bestStreak>=3?`<div class="muted" style="font-weight:800">🔥 Best combo this run: ${r.bestStreak}</div>`:''}
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn ${meta.color}" onclick="startMission('${m.id}')">🔁 Replay</button>
+        <button class="btn ghost" onclick="go('missions',{battery:'${m.battery}'})">Missions</button>
+        <button class="btn purple" onclick="go('modes')">Next Battle ›</button>
+      </div>
+    </div>
+    ${badgeHtml}`;
+  if(r.stars>=2)setTimeout(burst,150);
+}
+
+/* ---------- PROFILE / BRAWLER ---------- */
+const AVATARS=['🦊','🐯','🐼','🐲','🦁','🐸','🐵','🦅','🐺','🦖'];
+function viewProfile(){
+  const ri=rankInfo();
+  const avs=AVATARS.map(a=>`<div class="av ${a===S.avatar?'sel':''}" onclick="setAvatar('${a}')">${a}</div>`).join('');
+  const battStats=BATTERIES.map(b=>{
+    const m=BATTERY_META[b],lv=batteryLevel(b),mast=batteryMastery(b);
+    return `<div class="battstat">
+      <div class="top"><span class="em">${m.em}</span><span>${m.name}</span></div>
+      <div class="muted" style="font-size:12px;margin:4px 0">Level ${lv.lvl} · 🏆 ${S.batteries[b].trophies}</div>
+      <div class="bar"><i style="width:${mast}%"></i></div>
+      <div class="muted" style="font-size:12px;margin-top:4px">Mastery ${mast}%</div>
+    </div>`;
+  }).join('');
+  const badges=BADGE_DEFS.map(b=>`<span class="bdg ${S.badges.includes(b.id)?'':'locked'}">${b.em} ${b.name}</span>`).join('');
+  app.innerHTML=topbar()+`
+    <span class="back" onclick="go('home')">‹ Home</span>
+    <div class="card center fadein">
+      <div style="font-size:64px">${S.avatar}</div>
+      <input id="nameInput" value="${S.name}" maxlength="14"
+        style="font-family:var(--display);font-weight:800;font-size:24px;text-align:center;background:transparent;border:none;color:#fff;width:80%;border-bottom:3px dashed rgba(255,255,255,.25)"
+        onchange="setName(this.value)"/>
+      <div class="muted" style="font-size:12px;margin-top:4px">tap your name to edit</div>
+      <div style="margin-top:12px;font-family:var(--display);font-weight:800;font-size:18px">
+        <span style="color:var(--gold)">${ri.tier}</span> · Rank ${ri.rank}
+      </div>
+      <div class="bar" style="margin:10px auto;max-width:340px"><i style="width:${ri.pct}%"></i></div>
+      <div class="muted" style="font-size:12px">⚡ ${S.totalXp} XP · ${ri.toNext} XP to next rank</div>
+      <div class="avatarpick">${avs}</div>
+    </div>
+    <div class="section-title"><h2>Battery Mastery</h2><div class="line"></div></div>
+    <div class="statgrid fadein">${battStats}</div>
+    <div class="section-title"><h2>Badges</h2><div class="line"></div></div>
+    <div class="card fadein"><div class="badges">${badges}</div></div>
+    <div class="center" style="margin-top:18px">
+      <button class="btn cyan big" onclick="go('modes')">▶ Keep Training</button>
+    </div>
+    <div class="center" style="margin-top:12px">
+      <button class="btn ghost" style="font-size:12px;padding:8px 14px" onclick="resetProgress()">Reset all progress</button>
+    </div>`;
+}
+async function setAvatar(a){S.avatar=a;await saveState();viewProfile();}
+async function setName(n){S.name=(n||'').trim()||'Ron';await saveState();}
+async function resetProgress(){if(confirm('Reset ALL progress for good?')){S=freshState();await saveState();go('home');}}
+
+/* ---------- TROPHY ROAD ---------- */
+function viewTrophy(){
+  const tot=totalTrophies();
+  const milestones=[0,25,50,100,150,225,300,400,500,650,800];
+  const maxMs=milestones[milestones.length-1];
+  const rewards={25:'🎨 New theme tint',50:'🦖 New avatar',100:'🧩 Bonus pattern packs',150:'🔥 Combo glow',
+                 225:'🐺 Wolf brawler',300:'👑 Champion frame',400:'🌟 Star master',500:'🛡️ Hall of Fame',650:'💎 Crystal rank',800:'🏆 Grand Champion'};
+  const markerPct=Math.min(100, tot/maxMs*100);
+  const nodes=milestones.map(ms=>{
+    const reached=tot>=ms;
+    const left=ms/maxMs*100;
+    return `<div style="position:absolute;left:${left}%;top:0;transform:translateX(-50%);text-align:center;width:80px">
+      <div style="width:42px;height:42px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:900;
+        background:${reached?'linear-gradient(180deg,var(--gold),var(--gold-d))':'#2a1a55'};
+        border:3px solid var(--shadow);box-shadow:0 4px 0 var(--shadow);color:${reached?'#3a2700':'#9a8fd0'}">
+        ${reached?'🏆':ms}</div>
+      <div class="muted" style="font-size:10px;margin-top:4px;line-height:1.1">${ms===0?'Start':ms}<br>${rewards[ms]||''}</div>
+    </div>`;
+  }).join('');
+  app.innerHTML=topbar()+`
+    <span class="back" onclick="go('home')">‹ Home</span>
+    <div class="section-title"><h2>🏆 Trophy Road</h2><div class="line"></div></div>
+    <div class="card center fadein">
+      <div style="font-size:44px;font-family:var(--display);font-weight:800;color:var(--gold)">🏆 ${tot}</div>
+      <div class="muted" style="font-weight:800">total trophies earned</div>
+    </div>
+    <div class="card fadein" style="margin-top:14px;overflow-x:auto">
+      <div style="position:relative;min-width:920px;height:130px;padding-top:6px">
+        <div style="position:absolute;top:18px;left:0;right:0;height:10px;border-radius:10px;background:#2a1a55;border:2px solid var(--shadow)"></div>
+        <div style="position:absolute;top:18px;left:0;height:10px;width:${markerPct}%;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--green));box-shadow:0 0 12px rgba(255,210,74,.6);transition:width .8s"></div>
+        <div style="position:absolute;left:${markerPct}%;top:6px;transform:translateX(-50%);font-size:26px;transition:left .8s">🚗</div>
+        ${nodes}
+      </div>
+    </div>
+    <div class="card fadein" style="margin-top:14px">
+      <h3 style="font-size:18px;margin-bottom:8px">Trophies per battery</h3>
+      ${BATTERIES.map(b=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0">
+        <span style="font-size:22px">${BATTERY_META[b].em}</span>
+        <span style="font-weight:800;flex:1">${BATTERY_META[b].name}</span>
+        <span style="font-weight:900;color:var(--gold)">🏆 ${S.batteries[b].trophies}</span></div>`).join('')}
+    </div>`;
+}
+
+/* ---------- effects ---------- */
+function burst(){
+  const colors=['#1fd6ff','#ff4fb0','#ffd24a','#54f08a','#a06bff'];
+  for(let i=0;i<26;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.background=pick(colors);c.style.left=(40+rng(0,20))+'%';c.style.top='40%';
+    document.body.appendChild(c);
+    const dx=rng(-220,220),dy=rng(-260,-60),rot=rng(0,720);
+    c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},
+               {transform:`translate(${dx}px,${260}px) rotate(${rot}deg)`,opacity:0}],
+               {duration:1100+rng(0,500),easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>c.remove();
+  }
+}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2200);}
+
+/* ---------- main render ---------- */
+function render(){
+  switch(route.name){
+    case 'home':viewHome();break;
+    case 'modes':viewModes();break;
+    case 'missions':viewMissions();break;
+    case 'play':viewPlay();break;
+    case 'results':viewResults();break;
+    case 'profile':viewProfile();break;
+    case 'trophy':viewTrophy();break;
+    default:viewHome();
+  }
+}
+window.go=go;window.startMission=startMission;window.answer=answer;window.nextQ=nextQ;
+window.quitMission=quitMission;window.setAvatar=setAvatar;window.setName=setName;
+window.resetProgress=resetProgress;
+
+/* ---------- boot ---------- */
+(async function(){await loadState();render();})();
+</script>
+</body>
+</html>
